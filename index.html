@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90 PLUS COFFEE | Digital Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white: #ffffff;
+      --offwhite: #fafafa;
+      --forest: #143625;
+      --forest-dark: #0e271a;
+      --brown: #a47148;
+      --brown-dark: #8c5e3c;
+      --brown-light: #f4ebe3;
+      --black: #111111;
+      --muted: #525252;
+      --border: #e5ded6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--offwhite);
+      color: var(--black);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .header {
+      background: var(--forest);
+      color: var(--white);
+      padding: 28px 18px 24px;
+      text-align: center;
+      border-bottom: 4px solid var(--brown);
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(164,113,72,0.55);
+      color: #f3e4d7;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .header .subtitle {
+      font-size: 14px;
+      color: #e4d5c7;
+      margin-top: 4px;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--forest-dark);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--brown);
+      margin-top: 16px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: var(--white);
+      color: var(--forest);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: 0 2px 10px rgba(17,17,17,0.04);
+    }
+    .controls-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 10px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--offwhite);
+      color: var(--black);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--forest);
+      background: var(--white);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--brown-dark);
+      width: 16px;
+      height: 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--black);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: var(--forest);
+      color: var(--white);
+      border-color: var(--forest);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    .section {
+      margin-bottom: 30px;
+    }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--forest);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', 'Noto Sans Ethiopic', 'Nyala', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+    .section-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--brown-dark);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brown);
+      box-shadow: 0 8px 20px rgba(20,54,37,0.08);
+    }
+    .thumb {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: var(--brown-light);
+      border: 1px solid #e5d5c5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .item-primary {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 2px;
+    }
+    .item-secondary {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .price-pill {
+      display: inline-block;
+      background: var(--forest);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--brown);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,17,17,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--white);
+      border: 2px solid var(--forest);
+      border-radius: 20px;
+      max-width: 390px;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--offwhite);
+      color: var(--black);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-art {
+      width: 140px;
+      height: 140px;
+      margin: 4px auto 14px;
+      border-radius: 18px;
+      background: var(--brown-light);
+      border: 1.5px solid var(--brown);
+      padding: 14px;
+    }
+    .modal-art svg { width: 100%; height: 100%; }
+    .modal-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--black);
+    }
+    .modal-sub {
+      font-size: 15px;
+      color: var(--brown-dark);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .modal-note {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 12px 0 16px;
+    }
+    .modal-price {
+      display: inline-block;
+      background: var(--forest);
+      color: var(--white);
+      font-size: 17px;
+      font-weight: 800;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--brown);
+    }
+    .footer {
+      text-align: center;
+      padding: 22px 16px;
+      background: var(--forest);
+      color: var(--white);
+      border-top: 3px solid var(--brown);
+      font-size: 13px;
+    }
+    .footer span { color: #e6cbb3; font-weight: 600; }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .card:focus-visible, .tab-btn:focus-visible, .lang-btn:focus-visible, .modal-close:focus-visible {
+      outline: 3px solid var(--brown);
+      outline-offset: 2px;
+    }
+    .footer .info { margin-top: 4px; opacity: 0.85; }
+    .footer .info:empty { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .tab-btn, .lang-btn { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand-badge">90 PLUS COFFEE • ADDIS ABABA</div>
+    <h1>90 PLUS COFFEE</h1>
+    <p class="subtitle" id="headerSub"></p>
+    <div class="lang-toggle" role="group" aria-label="Language switch">
+      <button class="lang-btn active" id="btnEn" onclick="setLang('en')">ENGLISH</button>
+      <button class="lang-btn" id="btnAm" onclick="setLang('am')">አማርኛ</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="controls-inner">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input type="text" id="searchInput" aria-label="Search" placeholder="Search drinks in English or Amharic..." oninput="renderMenu()" />
+      </div>
+      <div class="tabs" id="categoryTabs"></div>
+    </div>
+  </div>
+
+  <main class="container" id="menuContainer"></main>
+
+  <footer class="footer">
+    <div><span>90 PLUS COFFEE</span> — <span id="footTag" style="font-weight:400;color:inherit"></span></div>
+    <div class="info" id="footNote"></div>
+    <div class="info" id="footInfo"></div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" aria-label="Close" onclick="closeModal()">&times;</button>
+      <div class="modal-art" id="modalArt"></div>
+      <div class="modal-title" id="modalTitle"></div>
+      <div class="modal-sub" id="modalSub"></div>
+      <p class="modal-note" id="modalNote"></p>
+      <div class="modal-price" id="modalPrice"></div>
+    </div>
+  </div>
+
+  <script>
+    const ICONS = {
+      jebena: `<svg viewBox="0 0 80 80" fill="none">
+        <ellipse cx="40" cy="70" rx="28" ry="4" fill="#A47148" opacity="0.35"/>
+        <path d="M35 12h6v10h-6z" fill="#A47148"/>
+        <path d="M34 10h8l-2 4h-4l-2-4z" fill="#143625"/>
+        <path d="M33 22h10l3 10c7 3 11 10 11 18 0 10-8 17-19 17s-19-7-19-17c0-8 4-15 11-18l3-10z" fill="#111111" stroke="#A47148" stroke-width="2"/>
+        <path d="M23 36c-7-4-11-10-12-16" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M51 35c7 0 10 6 10 12s-3 11-9 12" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M24 52c4 4 24 4 28 0" stroke="#A47148" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M56 61h14l-2 8H58l-2-8z" fill="#FFFFFF" stroke="#143625" stroke-width="2"/>
+        <path d="M57 64h12" stroke="#A47148" stroke-width="1.5"/>
+      </svg>`,
+      moka: `<svg viewBox="0 0 80 80" fill="none">
+        <ellipse cx="40" cy="71" rx="24" ry="3.5" fill="#A47148" opacity="0.35"/>
+        <path d="M24 67h32l-4-22H28l-4 22z" fill="#143625" stroke="#111111" stroke-width="2"/>
+        <rect x="27" y="41" width="26" height="5" rx="2" fill="#A47148" stroke="#111111" stroke-width="1.5"/>
+        <path d="M26 20h28l-2 21H28l-2-21z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M24 20l16-6 16 6H24z" fill="#143625" stroke="#111111" stroke-width="2"/>
+        <circle cx="40" cy="11" r="3.5" fill="#111111"/>
+        <path d="M54 24h7c3 0 4 2 4 5v10c0 3-2 4-5 4h-5" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M26 22l-6 4 6 3" fill="#143625" stroke="#111111" stroke-width="1.8"/>
+      </svg>`,
+      siphon: `<svg viewBox="0 0 80 80" fill="none">
+        <path d="M22 69h36" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M28 69l4-24M52 69l-4-24" stroke="#111111" stroke-width="2.5"/>
+        <rect x="35" y="62" width="10" height="7" rx="1.5" fill="#A47148" stroke="#111111" stroke-width="1.5"/>
+        <path d="M40 57c2 2 2 4 0 5-2-1-2-3 0-5z" fill="#A47148"/>
+        <circle cx="40" cy="48" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M31 50c2 5 16 5 18 0" fill="#A47148"/>
+        <rect x="36" y="34" width="8" height="5" fill="#143625"/>
+        <path d="M27 12h26v13c0 6-6 10-13 10s-13-4-13-10V12z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M28 21h24v4c0 5-5 9-12 9s-12-4-12-9v-4z" fill="#8C5E3C"/>
+        <line x1="40" y1="22" x2="40" y2="52" stroke="#143625" stroke-width="2"/>
+      </svg>`,
+      frenchpress: `<svg viewBox="0 0 80 80" fill="none">
+        <rect x="25" y="18" width="28" height="48" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <rect x="27" y="34" width="24" height="30" rx="2" fill="#8C5E3C"/>
+        <line x1="39" y1="9" x2="39" y2="38" stroke="#111111" stroke-width="2.5"/>
+        <circle cx="39" cy="8" r="3" fill="#143625"/>
+        <line x1="27" y1="38" x2="51" y2="38" stroke="#143625" stroke-width="3"/>
+        <rect x="23" y="15" width="32" height="5" rx="2" fill="#143625"/>
+        <path d="M53 24h7c3 0 4 2 4 5v18c0 3-2 5-5 5h-6" stroke="#111111" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="22" y="65" width="34" height="4" rx="2" fill="#111111"/>
+      </svg>`,
+      chemex: `<svg viewBox="0 0 80 80" fill="none">
+        <path d="M24 14h32l-11 23 13 29H22l13-29-11-23z" fill="#FFFFFF" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M28 50h24l5 15H23l5-15z" fill="#8C5E3C"/>
+        <rect x="33" y="33" width="14" height="9" rx="1.5" fill="#A47148" stroke="#111111" stroke-width="1.5"/>
+        <line x1="32" y1="37.5" x2="48" y2="37.5" stroke="#111111" stroke-width="1.5"/>
+      </svg>`,
+      v60: `<svg viewBox="0 0 80 80" fill="none">
+        <path d="M23 14h34L44 37h-8L23 14z" fill="#FFFFFF" stroke="#143625" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M29 14l7 21M40 14v21M51 14l-7 21" stroke="#A47148" stroke-width="1.4"/>
+        <rect x="25" y="37" width="30" height="4" rx="2" fill="#143625"/>
+        <path d="M28 41h24l4 25H24l4-25z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M26 52h28l2 13H24l2-13z" fill="#8C5E3C"/>
+        <path d="M53 45h6c2 0 3 2 3 4v8c0 2-1 4-4 4h-4" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`,
+      espresso: `<svg viewBox="0 0 80 80" fill="none">
+        <ellipse cx="40" cy="63" rx="24" ry="4" fill="#143625"/>
+        <path d="M25 32h30v14c0 9-6 15-15 15s-15-6-15-15V32z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M27 36h26v4H27v-4z" fill="#A47148"/>
+        <path d="M55 36h5c3 0 5 2 5 5s-2 5-5 5h-5" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+        <path d="M34 22c0-3 2-5 2-8M44 22c0-3 2-5 2-8" stroke="#A47148" stroke-width="2" stroke-linecap="round"/>
+      </svg>`,
+      machine: `<svg viewBox="0 0 80 80" fill="none">
+        <rect x="18" y="14" width="44" height="52" rx="6" fill="#143625" stroke="#111111" stroke-width="2"/>
+        <rect x="24" y="20" width="32" height="10" rx="2" fill="#FFFFFF"/>
+        <circle cx="31" cy="25" r="2.5" fill="#A47148"/>
+        <circle cx="49" cy="25" r="2.5" fill="#143625"/>
+        <rect x="33" y="30" width="14" height="6" fill="#A47148"/>
+        <path d="M47 33h18" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+        <path d="M33 44h14v12c0 4-3 6-7 6s-7-2-7-6V44z" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+        <line x1="38" y1="36" x2="38" y2="44" stroke="#A47148" stroke-width="2"/>
+        <line x1="42" y1="36" x2="42" y2="44" stroke="#A47148" stroke-width="2"/>
+      </svg>`,
+      macchiato: `<svg viewBox="0 0 80 80" fill="none">
+        <path d="M27 24h26l-3 38H30l-3-38z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M29 44h22l-1.5 17H30.5L29 44z" fill="#8C5E3C"/>
+        <path d="M28 32h24l-1 12H29l-1-12z" fill="#F4EBE3"/>
+        <ellipse cx="40" cy="31" rx="8" ry="2.5" fill="#A47148"/>
+        <path d="M52 30h5c2.5 0 4 2 4 4.5v7c0 2.5-1.5 4.5-4 4.5h-6" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`,
+      spris: `<svg viewBox="0 0 80 80" fill="none">
+        <path d="M26 20h28l-3 44H29l-3-44z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M28.5 43h23l-1.5 20H30l-1.5-20z" fill="#A47148"/>
+        <path d="M27.2 26h25.6l-1.3 17H28.5l-1.3-17z" fill="#143625"/>
+        <path d="M53 28h5c2.5 0 4 2 4 4.5v9c0 2.5-1.5 4.5-4 4.5h-6" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`,
+      tea: `<svg viewBox="0 0 80 80" fill="none">
+        <ellipse cx="40" cy="63" rx="23" ry="3.5" fill="#A47148" opacity="0.4"/>
+        <path d="M24 28h32v16c0 10-7 16-16 16s-16-6-16-16V28z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M26 34h28v10c0 8-6 14-14 14s-14-6-14-14V34z" fill="#A47148" opacity="0.85"/>
+        <path d="M56 32h5c3 0 5 2 5 5s-2 5-5 5h-5" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+        <path d="M44 28v11" stroke="#143625" stroke-width="1.8"/>
+        <rect x="41" y="38" width="6" height="7" rx="1" fill="#143625"/>
+      </svg>`,
+      latte: `<svg viewBox="0 0 80 80" fill="none">
+        <ellipse cx="40" cy="64" rx="24" ry="4" fill="#143625"/>
+        <path d="M21 28h38v14c0 11-8 19-19 19s-19-8-19-19V28z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <ellipse cx="40" cy="30" rx="17" ry="4.5" fill="#A47148"/>
+        <path d="M40 33c-3-2.5-6-1.5-6 .8 0 2 6 4.7 6 4.7s6-2.7 6-4.7c0-2.3-3-3.3-6-.8z" fill="#FFFFFF"/>
+        <path d="M59 32h5c3 0 5 2 5 5s-2 5-5 5h-5" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      iced: `<svg viewBox="0 0 80 80" fill="none">
+        <line x1="47" y1="10" x2="39" y2="62" stroke="#143625" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M25 22h30l-4 44H29l-4-44z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <path d="M27 32h26l-3 33H30l-3-33z" fill="#A47148"/>
+        <rect x="31" y="35" width="8" height="8" rx="1.5" fill="#FFFFFF" opacity="0.85"/>
+        <rect x="41" y="42" width="8" height="8" rx="1.5" fill="#FFFFFF" opacity="0.85"/>
+        <path d="M24 22c0-4 7-7 16-7s16 3 16 7H24z" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+      </svg>`,
+      soda: `<svg viewBox="0 0 80 80" fill="none">
+        <rect x="27" y="16" width="26" height="48" rx="5" fill="#143625" stroke="#111111" stroke-width="2"/>
+        <rect x="29" y="13" width="22" height="3" rx="1.5" fill="#A47148"/>
+        <rect x="27" y="29" width="26" height="22" fill="#FFFFFF"/>
+        <path d="M27 37c6-4 18 4 26 0v7c-8 4-20-4-26 0v-7z" fill="#A47148"/>
+        <circle cx="35" cy="22" r="1.5" fill="#FFFFFF"/>
+        <circle cx="44" cy="24" r="1.5" fill="#FFFFFF"/>
+      </svg>`,
+      water1l: `<svg viewBox="0 0 80 80" fill="none">
+        <rect x="35" y="9" width="10" height="5" rx="1.5" fill="#143625"/>
+        <path d="M33 14h14l4 10v42c0 3-2 5-5 5H34c-3 0-5-2-5-5V24l4-10z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <rect x="29" y="34" width="22" height="16" fill="#143625"/>
+        <text x="40" y="45" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="700" font-family="sans-serif">1L</text>
+      </svg>`,
+      waterhalf: `<svg viewBox="0 0 80 80" fill="none">
+        <rect x="35" y="21" width="10" height="5" rx="1.5" fill="#143625"/>
+        <path d="M33 26h14l3 8v32c0 3-2 5-5 5H35c-3 0-5-2-5-5V34l3-8z" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+        <rect x="30" y="42" width="20" height="13" fill="#A47148"/>
+        <text x="40" y="51" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="700" font-family="sans-serif">0.5L</text>
+      </svg>`
+    };
+
+    const MENU_DATA = [
+      {
+        id: 'coffee',
+        en: 'Coffee Drinks',
+        am: 'ቡና',
+        items: [
+          { en: 'Jebena (Specialty)', am: 'ጀበና (ልዩ)', price: 70, icon: 'jebena', noteEn: 'Traditional Ethiopian clay pot roast served in a Sini cup.', noteAm: 'በባህላዊ የሸክላ ጀበና ተፈልቶ በሲኒ የሚቀርብ ቡና።' },
+          { en: 'Filter Coffee (Specialty)', am: 'ፊልተር ቡና (ልዩ)', price: 70, icon: 'moka', noteEn: 'Rich stovetop Moka pot extraction with full body.', noteAm: 'በሞካ ፖት ተጠምቆ የሚቀርብ ጣፋጭ ቡና።' },
+          { en: 'Steam Coffee (Specialty)', am: 'ስቲም ቡና (ልዩ)', price: 70, icon: 'siphon', noteEn: 'Clean, aromatic vacuum siphon brewed specialty coffee.', noteAm: 'በሳይፈን የእንፋሎት ቴክኖሎጂ የሚዘጋጅ ጥሩ መዓዛ ያለው ቡና።' },
+          { en: 'French Press', am: 'ፍሬንች ፕሬስ', price: 100, icon: 'frenchpress', noteEn: 'Full-immersion pressed coffee preserving natural oils.', noteAm: 'በፍሬንች ፕሬስ ተጨምቆ የሚቀርብ ወፍራም ቡና።' },
+          { en: 'Chemex', am: 'ኬሜክስ', price: 100, icon: 'chemex', noteEn: 'Crisp, floral pour-over brewed in a glass Chemex.', noteAm: 'በኬሜክስ ተጣርቶ የሚቀርብ ንጹህ እና ጣፋጭ ቡና።' },
+          { en: 'V60', am: 'ቪ60', price: 100, icon: 'v60', noteEn: 'Hand-poured V60 drip coffee highlighting origin notes.', noteAm: 'በእጅ ተንጠባጥቦ የሚዘጋጅ ልዩ የV60 ቡና።' },
+          { en: 'Double Espresso', am: 'ድርብ ኤስፕሬሶ', price: 140, icon: 'espresso', noteEn: 'Double-shot concentrated espresso with golden crema.', noteAm: 'ወፍራም ክሬማ ያለው ድርብ ኤስፕሬሶ።' },
+          { en: 'Single Espresso', am: 'ነጠላ ኤስፕሬሶ', price: 100, icon: 'espresso', noteEn: 'A single shot of espresso.', noteAm: 'አንድ ሾት ኤስፕሬሶ።' },
+          { en: 'Jebena (Regular)', am: 'ጀበና (መደበኛ)', price: 50, icon: 'jebena', noteEn: 'Classic traditional Jebena coffee cup.', noteAm: 'መደበኛ የባህል ጀበና ቡና።' },
+          { en: 'Filter Coffee (Regular)', am: 'ፊልተር ቡና (መደበኛ)', price: 50, icon: 'moka', noteEn: 'Classic stovetop Moka pot filter brew.', noteAm: 'መደበኛ የሞካ ፖት ፊልተር ቡና።' },
+          { en: 'Steam Coffee (Regular)', am: 'ስቲም ቡና (መደበኛ)', price: 50, icon: 'siphon', noteEn: 'Classic vacuum siphon steam brew.', noteAm: 'መደበኛ የሳይፈን ስቲም ቡና።' },
+          { en: 'Machine Coffee', am: 'የማሽን ቡና', price: 120, icon: 'machine', noteEn: 'Coffee brewed on the espresso machine.', noteAm: 'በዘመናዊ የቡና ማሽን የሚዘጋጅ ቡና።' }
+        ]
+      },
+      {
+        id: 'hot',
+        en: 'Other Hot Drinks',
+        am: 'ትኩስ መጠጦች',
+        items: [
+          { en: 'Macchiato', am: 'ማኪያቶ', price: 120, icon: 'macchiato', noteEn: 'Addis-style layered espresso stained with steamed milk.', noteAm: 'በአዲስ አበባ ስታይል በትኩስ ወተት የተዘጋጀ ማኪያቶ።' },
+          { en: 'Fasting Macchiato', am: 'የጾም ማኪያቶ', price: 140, icon: 'macchiato', noteEn: 'Plant-based dairy-free macchiato with velvety foam.', noteAm: 'ያለ እንስሳት ተዋጽኦ በዕፅዋት ወተት የተዘጋጀ የጾም ማኪያቶ።' },
+          { en: 'Milk', am: 'ወተት', price: 150, icon: 'macchiato', noteEn: 'Hot steamed milk.', noteAm: 'ትኩስ የፈላ ወተት።' },
+          { en: 'Milk Tea', am: 'ሻይ በወተት', price: 160, icon: 'tea', noteEn: 'Rich black tea simmered with creamy steamed milk.', noteAm: 'በወተት እና በጥቁር ሻይ የተዘጋጀ ጣፋጭ መጠጥ።' },
+          { en: 'Spris', am: 'ስፕሪስ', price: 90, icon: 'spris', noteEn: 'Classic Ethiopian two-tone layered tea and coffee.', noteAm: 'የሻይ እና የቡና ድብልቅ ባለ ሁለት ቀለም ስፕሪስ።' },
+          { en: 'Tea', am: 'ሻይ', price: 50, icon: 'tea', noteEn: 'Aromatic Ethiopian spiced black tea.', noteAm: 'ጥሩ መዓዛ ያለው የኢትዮጵያ ጥቁር ሻይ።' },
+          { en: 'Ginger Tea', am: 'የዝንጅብል ሻይ', price: 70, icon: 'tea', noteEn: 'Warming infusion of fresh crushed ginger root.', noteAm: 'በትኩስ ዝንጅብል የተፈላ ሻይ።' },
+          { en: 'Peanut Tea', am: 'የለውዝ ሻይ', price: 120, icon: 'tea', noteEn: 'Creamy roasted Ethiopian peanut tea (Lewz Shay).', noteAm: 'በተቆላ ለውዝ የተዘጋጀ ጣፋጭ እና ገንቢ ሻይ።' },
+          { en: 'Lemon Tea', am: 'የሎሚ ሻይ', price: 70, icon: 'tea', noteEn: 'Refreshing hot black tea with fresh lemon juice.', noteAm: 'በትኩስ ሎሚ የተዘጋጀ መንፈስን የሚያድስ ሻይ።' }
+        ]
+      },
+      {
+        id: 'special',
+        en: 'Special Drinks',
+        am: 'ልዩ መጠጦች',
+        items: [
+          { en: 'Cappuccino', am: 'ካፑቺኖ', price: 180, icon: 'latte', noteEn: 'Equal parts rich espresso, steamed milk, and thick foam.', noteAm: 'በወፍራም የወተት አረፋ የተሸፈነ ካፑቺኖ።' },
+          { en: 'Coffee Latte', am: 'ኮፊ ላቴ', price: 180, icon: 'latte', noteEn: 'Silky steamed milk poured over smooth espresso.', noteAm: 'ለስላሳ ወተት እና ኤስፕሬሶ የተዋሃደበት ላቴ።' },
+          { en: 'Americano', am: 'አሜሪካኖ', price: 100, icon: 'espresso', noteEn: 'Double espresso topped with hot filtered water.', noteAm: 'በትኩስ ውሃ የቀጠነ ድርብ ኤስፕሬሶ።' },
+          { en: 'Iced Latte', am: 'አይስድ ላቴ', price: 220, icon: 'iced', noteEn: 'Chilled milk and double espresso served over ice.', noteAm: 'በበረዶ እና በቀዝቃዛ ወተት የተዘጋጀ አይስድ ላቴ።' },
+          { en: 'Iced Coffee', am: 'አይስድ ቡና', price: 140, icon: 'iced', noteEn: 'Cold-chilled specialty Ethiopian black coffee over ice.', noteAm: 'በበረዶ የቀዘቀዘ ጥቁር የኢትዮጵያ ቡና።' },
+          { en: 'Honey Iced Coffee', am: 'አይስድ ቡና በማር', price: 170, icon: 'iced', noteEn: 'Chilled Ethiopian coffee sweetened with pure natural honey.', noteAm: 'በንጹህ የኢትዮጵያ ማር የተጣፈጠ ቀዝቃዛ ቡና።' },
+          { en: 'Special Tea', am: 'ልዩ ሻይ', price: 180, icon: 'tea', noteEn: 'Signature house tea brewed with cloves, cinnamon & cardamom.', noteAm: 'በቅርንፉድ፣ ቀረፋ እና ኮረሪማ የተቀመመ ልዩ ሻይ።' },
+          { en: 'Fruit Tea', am: 'የፍራፍሬ ሻይ', price: 80, icon: 'tea', noteEn: 'Hot fruit tea.', noteAm: 'በተለያዩ ፍራፍሬዎች የተዘጋጀ ጣፋጭ ሻይ።' },
+          { en: 'Iced Tea', am: 'አይስድ ሻይ', price: 140, icon: 'iced', noteEn: 'Chilled spiced black tea served over ice with citrus.', noteAm: 'በበረዶ እና በሎሚ የቀዘቀዘ ሻይ።' },
+          { en: 'Iced Caramel Latte', am: 'አይስድ ካራሜል ላቴ', price: 220, icon: 'iced', noteEn: 'Iced espresso and milk drizzled with rich caramel.', noteAm: 'በካራሜል እና በቀዝቃዛ ወተት የተዘጋጀ ልዩ ላቴ።' },
+          { en: 'Iced Fruit', am: 'አይስድ ፍሩት', price: 150, icon: 'iced', noteEn: 'Refreshing chilled fruit blend over ice.', noteAm: 'በበረዶ የቀዘቀዘ ትኩስ የፍራፍሬ መጠጥ።' }
+        ]
+      },
+      {
+        id: 'soft',
+        en: 'Soft Drinks',
+        am: 'ለስላሳ መጠጦች',
+        items: [
+          { en: 'Coca-Cola', am: 'ኮካ ኮላ', price: 80, icon: 'soda', noteEn: 'Chilled classic Coca-Cola bottle.', noteAm: 'ቀዝቃዛ ኮካ ኮላ።' },
+          { en: 'Sprite', am: 'ስፕራይት', price: 80, icon: 'soda', noteEn: 'Crisp lemon-lime sparkling soda.', noteAm: 'ቀዝቃዛ ስፕራይት።' },
+          { en: 'Mirinda', am: 'ሚሪንዳ', price: 80, icon: 'soda', noteEn: 'Chilled sweet orange sparkling soda.', noteAm: 'ቀዝቃዛ ሚሪንዳ።' },
+          { en: 'Pepsi', am: 'ፔፕሲ', price: 80, icon: 'soda', noteEn: 'Chilled classic Pepsi cola.', noteAm: 'ቀዝቃዛ ፔፕሲ።' }
+        ]
+      },
+      {
+        id: 'water',
+        en: 'Bottled Water',
+        am: 'የታሸገ ውሃ',
+        items: [
+          { en: '1 Liter', am: '1 ሊትር ውሃ', price: 60, icon: 'water1l', noteEn: 'Bottled drinking water — 1 Liter.', noteAm: 'የተጣራ የታሸገ ውሃ — 1 ሊትር።' },
+          { en: '1/2 Liter', am: 'ግማሽ ሊትር ውሃ', price: 50, icon: 'waterhalf', noteEn: 'Bottled drinking water — 0.5 Liter.', noteAm: 'የተጣራ የታሸገ ውሃ — ግማሽ ሊትር።' }
+        ]
+      }
+    ];
+
+    // Fill these in to show them in the footer (left empty = hidden)
+    const SHOP_INFO = {
+      taxNoteEn: '',   // e.g. 'Prices include VAT'
+      taxNoteAm: '',
+      address: '',
+      phone: '',
+      hours: ''
+    };
+
+    const UI = {
+      en: { sub: 'Specialty Ethiopian Coffee & Beverages • Digital Menu', tag: 'Authentic Ethiopian Coffee Experience', prices: 'All prices in Ethiopian Birr (ETB)' },
+      am: { sub: 'ልዩ የኢትዮጵያ ቡና እና መጠጦች • ዲጂታል ሜኑ', tag: 'ትክክለኛ የኢትዮጵያ ቡና ተሞክሮ', prices: 'ሁሉም ዋጋዎች በኢትዮጵያ ብር (ብር) ናቸው' }
+    };
+
+    function applyChrome() {
+      const t = UI[currentLang];
+      document.documentElement.lang = currentLang;
+      document.getElementById('headerSub').textContent = t.sub;
+      document.getElementById('footTag').textContent = t.tag;
+      const tax = currentLang === 'en' ? SHOP_INFO.taxNoteEn : SHOP_INFO.taxNoteAm;
+      document.getElementById('footNote').textContent = [t.prices, tax].filter(Boolean).join(' • ');
+      document.getElementById('footInfo').textContent = [SHOP_INFO.address, SHOP_INFO.phone, SHOP_INFO.hours].filter(Boolean).join(' • ');
+    }
+
+    let currentLang = 'en';
+    let activeCategory = 'all';
+
+    function setLang(lang) {
+      currentLang = lang;
+      closeModal();
+      applyChrome();
+      document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+      document.getElementById('btnAm').classList.toggle('active', lang === 'am');
+      document.getElementById('searchInput').placeholder = lang === 'en'
+        ? 'Search drinks in English or Amharic...'
+        : 'መጠጦችን በአማርኛ ወይም በእንግሊዝኛ ይፈልጉ...';
+      renderTabs();
+      renderMenu();
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById('categoryTabs');
+      const allLabel = currentLang === 'en' ? 'All Menu' : 'ሁሉም ሜኑ';
+      let html = `<button class="tab-btn ${activeCategory === 'all' ? 'active' : ''}" onclick="selectCategory('all')">${allLabel}</button>`;
+      MENU_DATA.forEach(cat => {
+        const label = currentLang === 'en' ? cat.en : cat.am;
+        html += `<button class="tab-btn ${activeCategory === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">${label}</button>`;
+      });
+      tabsEl.innerHTML = html;
+    }
+
+    function renderMenu() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const container = document.getElementById('menuContainer');
+      const currency = currentLang === 'en' ? 'ETB' : 'ብር';
+      let html = '';
+      let totalMatches = 0;
+
+      MENU_DATA.forEach(cat => {
+        if (activeCategory !== 'all' && activeCategory !== cat.id) return;
+        const filtered = cat.items
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => item.en.toLowerCase().includes(query) || item.am.toLowerCase().includes(query));
+        if (!filtered.length) return;
+        totalMatches += filtered.length;
+
+        const title = currentLang === 'en' ? cat.en : cat.am;
+        const sub = currentLang === 'en' ? cat.am : cat.en;
+
+        html += `
+          <section class="section">
+            <div class="section-header">
+              <h2 class="section-title">${title}</h2>
+              <span class="section-sub">${sub}</span>
+            </div>
+            <div class="grid">
+              ${filtered.map(({ item, idx }) => {
+                const primary = currentLang === 'en' ? item.en : item.am;
+                const secondary = currentLang === 'en' ? item.am : item.en;
+                return `
+                  <article class="card" role="button" tabindex="0" onclick="openModal('${cat.id}', ${idx})" onkeydown="cardKey(event, '${cat.id}', ${idx})">
+                    <div class="thumb">${ICONS[item.icon]}</div>
+                    <div class="card-body">
+                      <div class="item-primary">${primary}</div>
+                      <div class="item-secondary">${secondary}</div>
+                      <span class="price-pill">${item.price} ${currency}</span>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      });
+
+      if (!totalMatches) {
+        html = `<div class="empty">${currentLang === 'en' ? 'No drinks matched your search.' : 'የፈለጉት መጠጥ አልተገኘም።'}</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function cardKey(e, catId, idx) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(catId, idx); }
+    }
+
+    function openModal(catId, idx) {
+      const item = MENU_DATA.find(c => c.id === catId).items[idx];
+      const currency = currentLang === 'en' ? 'ETB' : 'ብር';
+      document.getElementById('modalArt').innerHTML = ICONS[item.icon];
+      document.getElementById('modalTitle').textContent = currentLang === 'en' ? item.en : item.am;
+      document.getElementById('modalSub').textContent = currentLang === 'en' ? item.am : item.en;
+      document.getElementById('modalNote').textContent = currentLang === 'en' ? item.noteEn : item.noteAm;
+      document.getElementById('modalPrice').textContent = `${item.price} ${currency}`;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    applyChrome();
+    renderTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
